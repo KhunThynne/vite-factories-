@@ -1,0 +1,32 @@
+{
+  "name": "thynne-libs",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "lint": "eslint",
+    "prepare": "husky",
+    "release": "standard-version",
+    "update": "npx npm-check-updates --dep prod,dev --upgrade"
+  },
+  "type": "module",
+  "lint-staged": {
+    "*.{ts,tsx}": "eslint --cache --fix"
+  },
+  "devDependencies": {
+    "turbo": "latest",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "@commitlint/cli": "^20.2.0",
+    "@commitlint/config-conventional": "^20.2.0",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^25",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9.39.2",
+    "eslint-config-next": "16.1.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
+    "typescript": "^5.9.3",
+    "standard-version": "^9.5.0"
+  }
+}
