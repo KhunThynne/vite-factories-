@@ -1,20 +1,21 @@
-// import { useAppForm } from "../dist";
+import { createAppForm } from "./hooks";
 
+const {useAppForm} = createAppForm();
 export default function App() {
-  // const form = useAppForm({
-  //   defaultValues: {
-  //     name: "",
-  //     email: "",
-  //     password: "",
-  //   },
-  //   onSubmit({ value }) {
-  //     alert(JSON.stringify(value));
-  //   },
-  // });
-  // const { handleSubmit } = form;
+  const form = useAppForm({
+    defaultValues: {
+      name: "",
+      email: "",
+      password: "",
+    },
+    onSubmit({ value }) {
+      alert(JSON.stringify(value));
+    },
+  });
+  const { handleSubmit } = form;
   return (
     <>
-      {/* <form
+      <form
         onSubmit={async (e) => {
           e.preventDefault();
           await handleSubmit();
@@ -31,7 +32,7 @@ export default function App() {
           }}
         </form.AppField>
         <button type="submit">Submit</button>
-      </form> */}
+      </form>
     </>
   );
 }

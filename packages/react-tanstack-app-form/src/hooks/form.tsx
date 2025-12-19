@@ -27,29 +27,24 @@ function SubscribeButton({ label }: { label: string }) {
 }
 
 export type createFormProps = Parameters<typeof rootCreateFormHook>[0];
-const defaultConfig: createFormProps = {
-  fieldComponents: {
+
+export const createAppForm = (config?: Partial<createFormProps>) => {
+  return rootCreateFormHook({
+   fieldComponents: {
     Input: FieldInput,
     Select: FieldSelect,
     TextArea: FieldTextArea,
     CheckBox: FieldCheckBox,
     Switch: FieldSwitch,
-    RadioGroup: FieldRadioGroup,
+    RadioGroup: FieldRadioGroup,  
+    ...config?.fieldComponents,
   },
   formComponents: {
-    SubscribeButton,
+    SubscribeButton, 
+  ...config?.formComponents
   },
   fieldContext,
   formContext,
-};
-export const createAppForm = (config?: Partial<createFormProps>) => {
-  const finalConfig = {
-    ...defaultConfig,
-    ...config,
-    fieldComponents: {
-      ...defaultConfig.fieldComponents,
-      ...config?.fieldComponents,
-    },
-  };
-  return rootCreateFormHook(finalConfig);
+   ...config,
+});
 };
