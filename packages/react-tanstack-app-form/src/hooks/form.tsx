@@ -1,4 +1,4 @@
-import { createFormHook } from "@tanstack/react-form";
+import { createFormHook as rootCreateFormHook } from "@tanstack/react-form";
 import { lazy, type LazyExoticComponent, type ComponentType } from "react";
 import { fieldContext, formContext, useFormContext } from "./form-context";
 import { Button } from "@/shadcn/ui/button";
@@ -26,7 +26,8 @@ function SubscribeButton({ label }: { label: string }) {
   );
 }
 
-export const { useAppForm, withForm, withFieldGroup } = createFormHook({
+export type createFormProps = Parameters<typeof rootCreateFormHook>[0];
+const defaultConfig: createFormProps = {
   fieldComponents: {
     Input: FieldInput,
     Select: FieldSelect,
@@ -40,4 +41,15 @@ export const { useAppForm, withForm, withFieldGroup } = createFormHook({
   },
   fieldContext,
   formContext,
-});
+};
+export const createAppForm = (config?: Partial<createFormProps>) => {
+  const finalConfig = {
+    ...defaultConfig,
+    ...config,
+    fieldComponents: {
+      ...defaultConfig.fieldComponents,
+      ...config?.fieldComponents,
+    },
+  };
+  return rootCreateFormHook(finalConfig);
+};

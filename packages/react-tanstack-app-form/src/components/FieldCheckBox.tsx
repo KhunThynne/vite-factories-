@@ -16,7 +16,6 @@ type FieldSelectProps = LabelDescription &
 
 export default function FieldCheckBox({
   label,
-  description,
   classNames,
   className,
   ...checkbox
