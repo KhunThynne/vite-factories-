@@ -7,6 +7,7 @@ export interface FormXdPropsField {
 export type LabelDescription = {
   label?: string | React.ReactNode;
   description?: string | React.ReactNode;
+  htmlFor?: string;
 };
 //  | React.ComponentProps<typeof FieldLabel>
 type WithChildren<T = unknown> = T & {

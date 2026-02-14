@@ -7,6 +7,7 @@ import FieldErrorI18nMessage from "./shared/FieldErrorI18nMessage";
 import { cn } from "@/shadcn/utils";
 import { Checkbox } from "@/shadcn/custom/checkbox";
 import type { WithClassNames, LabelDescription } from "./type";
+import { useId } from "react";
 
 type FieldSelectProps = LabelDescription &
   React.ComponentProps<typeof Checkbox> &
@@ -25,7 +26,7 @@ export default function FieldCheckBox({
   const errors = useStore(field.store, (state) => state.meta.errors);
   // const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
   const isInvalid = errors.length > 0;
-
+  const id = useId();
   return (
     <FieldGroup data-slot="checkbox-group">
       <Field
@@ -33,8 +34,12 @@ export default function FieldCheckBox({
         className={cn(`flex flex-col gap-1.5`, className, classNames?.field)}
       >
         <span className="flex gap-2">
-          <Checkbox {...checkbox} className={cn(`peer cursor-pointer`)} />
-          <FieldLabel htmlFor={"test"}>{label}</FieldLabel>
+          <Checkbox
+            {...checkbox}
+            id={id}
+            className={cn(`peer cursor-pointer`)}
+          />
+          <FieldLabel htmlFor={id}>{label}</FieldLabel>
         </span>
       </Field>
       <FieldErrorI18nMessage className={cn(classNames?.validate)} />

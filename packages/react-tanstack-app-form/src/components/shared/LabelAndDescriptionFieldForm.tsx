@@ -1,10 +1,9 @@
 import { Fragment } from "react";
 
-import { FieldDescription, FieldLabel } from "@/shadcn/ui/field";
-import { cn } from "@/shadcn/utils";
 import { Asterisk } from "lucide-react";
-import _ from "lodash";
 import type { LabelDescription, WithClassNames } from "../type";
+import { FieldLabel, FieldDescription } from "@/shadcn/ui/field";
+import { cn } from "@/shadcn/utils";
 
 export default function LabelAndDescriptionFieldForm({
   classNames,
@@ -12,21 +11,23 @@ export default function LabelAndDescriptionFieldForm({
   label,
   description,
   required,
+  htmlFor,
 }: WithClassNames<"label" | "description"> &
   LabelDescription & { required?: boolean }) {
   return (
     <Fragment>
       {label && (
         <FieldLabel
+          htmlFor={htmlFor}
           className={cn(
-            "flex max-w-full gap-x-1.5 truncate break-all",
-            classNames?.label
+            "flex max-w-full gap-x-1.5 truncate break-all items-center",
+            classNames?.label,
           )}
         >
           <span>{label}</span>
 
           {required && (
-            <Asterisk className="size-3 self-start text-destructive" />
+            <Asterisk className="size-2.5  self-start text-destructive my-auto" />
           )}
         </FieldLabel>
       )}
@@ -35,7 +36,7 @@ export default function LabelAndDescriptionFieldForm({
         <FieldDescription
           className={cn(
             "line-clamp-3 max-w-full break-all",
-            classNames?.description
+            classNames?.description,
           )}
         >
           {description}

@@ -5,3 +5,4 @@ export * from "./FieldSelect";
 export * from "./FieldSwitch";
 export * from "./FieldTextArea";
 export * from "./TextField";
+export * from "./ButtonSubscribe";

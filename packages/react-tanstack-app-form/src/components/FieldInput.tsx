@@ -12,8 +12,9 @@ import {
   InputGroupInput,
 } from "@/shadcn/ui/input-group";
 
-import { X } from "lucide-react";
+import { Eye, EyeClosed, X } from "lucide-react";
 import { cn } from "@/shadcn/utils";
+import { useId, useState, useMemo } from "react";
 
 type FieldInputProps = LabelDescription &
   React.ComponentProps<typeof Input> & {
@@ -34,6 +35,12 @@ export default function FieldInput({
 }: FieldInputProps) {
   const field = useFieldContext<string>();
   const errors = useStore(field.store, (state) => state.meta.errors);
+  const id = useId();
+  const [showPassword, setShowPassword] = useState(type);
+  const showPasswordIcon = useMemo(
+    () => (showPassword === "password" ? true : false),
+    [showPassword],
+  );
   const isInvalid = errors.length > 0;
   const grupeProp = typeof groupe !== "boolean" ? groupe : {};
   return (
@@ -45,23 +52,33 @@ export default function FieldInput({
         label={label}
         required={input.required}
         description={description}
+        htmlFor={id}
         classNames={{
           label: cn(`order-1`, classNames?.label),
           description: cn(`order-3`, classNames?.description),
         }}
       >
-        {groupe || type === "search" || clear ? (
+        {groupe || type === "search" || type === "password" || clear ? (
           <InputGroup
+            id={id}
             className={cn(`order-2`, grupeProp?.className)}
             {...grupeProp}
           >
             <InputGroupInput
               {...input}
+              id={id}
+              required={false}
               value={field.state.value}
               className={cn(classNames?.input)}
               onChange={(e) => field.handleChange(e.target.value)}
               onBlur={field.handleBlur}
-              type={type === "search" ? "text" : type}
+              type={
+                type === "search"
+                  ? "text"
+                  : type === "password"
+                    ? showPassword
+                    : type
+              }
             />
             {(type === "search" || clear) && field.state.value && (
               <InputGroupAddon
@@ -72,12 +89,32 @@ export default function FieldInput({
                 <X className="size-4 stroke-3 opacity-80" />
               </InputGroupAddon>
             )}
+            {type === "password" && (
+              <InputGroupAddon
+                id={id}
+                className="cursor-pointer"
+                align={"inline-end"}
+                onClick={() =>
+                  setShowPassword(
+                    showPassword === "password" ? "text" : "password",
+                  )
+                }
+              >
+                {showPasswordIcon ? (
+                  <EyeClosed className="size-4" />
+                ) : (
+                  <Eye className="size-4" />
+                )}
+              </InputGroupAddon>
+            )}
             {children}
           </InputGroup>
         ) : (
           <>
             <Input
               {...input}
+              id={id}
+              required={false}
               value={field.state.value}
               className={cn(`order-2`, classNames?.input)}
               onChange={(e) => field.handleChange(e.target.value)}

@@ -13,6 +13,7 @@ import { cn } from "@/shadcn/utils";
 
 import type { LabelDescription, WithClassNames } from "./type";
 import { Switch } from "@/shadcn/ui/switch";
+import { useId } from "react";
 
 type FieldSwitchProps = LabelDescription &
   React.ComponentProps<typeof Switch> &
@@ -32,7 +33,7 @@ export default function FieldSwitch({
   const errors = useStore(field.store, (state) => state.meta.errors);
   // const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
   const isInvalid = errors.length > 0;
-
+  const id = useId();
   return (
     <FieldGroup data-slot="checkbox-group">
       <Field
@@ -43,7 +44,9 @@ export default function FieldSwitch({
         {(label || description) && (
           <FieldContent className={cn(classNames?.content)}>
             {label && (
-              <FieldLabel className={cn(classNames?.label)}>{label}</FieldLabel>
+              <FieldLabel className={cn(classNames?.label)} htmlFor={id}>
+                {label}
+              </FieldLabel>
             )}
             {description && (
               <FieldDescription className={cn(classNames?.description)}>
@@ -57,7 +60,9 @@ export default function FieldSwitch({
         )}
 
         <Switch
+          type="button"
           {...switchProp}
+          id={id}
           name={field.name}
           checked={field.state.value}
           className={cn(``, classNames?.switch)}
